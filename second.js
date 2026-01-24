@@ -45,12 +45,16 @@ return res.end();
            //}
            const bodyobject=Object.fromEntries(params)
            console.log(bodyobject);
-           fs.writeFileSync('user.txt',JSON.stringify(bodyobject));
+           fs.writeFile('user.txt',JSON.stringify(bodyobject),error =>{
+            console.log('data return sucessfully');
+            res.statusCode=302;
+           res.setHeader('Location','/');
+           return res.end();
+           });
+           
          });
          
-         res.statusCode=302;
-         res.setHeader('Location','/');
-         return res.end();
+         
     }
 };
 

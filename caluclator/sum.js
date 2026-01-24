@@ -1,3 +1,4 @@
+const fs=require('fs');
 const sum=(req,res)=>{
   console.log("in sum request",req.url);
 const body=[];
@@ -7,12 +8,19 @@ const body=[];
   });
   req.on('end',()=>{
      const bodystr=Buffer.concat(body).toString();
-     
+     console.log(bodystr);
      const params=new URLSearchParams(bodystr);
      const bodyobj=Object.fromEntries(params);
      console.log(bodyobj);
+     
      const result=Number(bodyobj.first)+Number(bodyobj.second);
      console.log(result);
+     const fulldata={
+      first:bodyobj.first,
+      second:bodyobj.second,
+      result:result,
+     };
+     fs.writeFileSync('result.txt',JSON.stringify(fulldata));
      res.setHeader('Content-type','text/html');
      res.write(`<html>
                 <head>
@@ -26,6 +34,7 @@ const body=[];
     
 </body>
 </html>`);
+
 return res.end();
   });
 }

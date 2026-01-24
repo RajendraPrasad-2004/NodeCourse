@@ -1,4 +1,5 @@
 const {sum}=require('./sum');
+const fs=require('fs');
 const reqhandler=(req,res)=>{
            console.log(req.url,req.method);
            if(req.url=='/'){
@@ -34,7 +35,6 @@ else if(req.url=='/caluclator'){
 }
 else if(req.url=='/caluclate-result' && req.method=='POST'){
      return sum(req,res);
-    
 }
 
 res.write(`<html>
